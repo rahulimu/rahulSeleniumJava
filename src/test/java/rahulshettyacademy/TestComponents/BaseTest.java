@@ -33,18 +33,10 @@ public class BaseTest {
 
         if (browserName.equalsIgnoreCase("chrome")) {
 
-            ChromeOptions options = new ChromeOptions();
-
-            Map<String, Object> prefs = new HashMap<>();
-
-            prefs.put("credentials_enable_service", false);
-            prefs.put("profile.password_manager_enabled", false);
-            prefs.put("profile.password_manager_leak_detection", false);
-
-            options.setExperimentalOption("prefs", prefs);
+           
 
             WebDriverManager.chromedriver().setup();
-            driver = new ChromeDriver(options);
+            driver = new ChromeDriver();
         }
 
         else if (browserName.equalsIgnoreCase("firefox")) {
